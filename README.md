@@ -39,7 +39,7 @@ Without this, a remote machine on your tailnet can reach all your other devices.
 "tagOwners": { "tag:remote-support": ["autogroup:admin"] },
 ```
 
-and in the allow-all rule (under `grants` or `acls`), change `"src": ["*"]` to `"src": ["autogroup:member"]`. Your own devices can still reach everything, including remote machines; tagged remote machines can accept connections but can't start any. Until the tag is defined, the setup script stops at the Tailscale step.
+and in the allow-all rule (under `grants` or `acls`), change `"src": ["*"]` to `"src": ["autogroup:member"]`. Your own devices can still reach everything, including remote machines; tagged remote machines can accept connections but can't start any. If you share any device with people outside your tailnet, also add `{"src": ["autogroup:shared"], "dst": ["*"], "ip": ["*"]}`, or they lose access to it. Until the tag is defined, the setup script stops at the Tailscale step.
 
 For RustDesk support, also add `"tag:rustdesk-server": ["autogroup:admin"]` to `tagOwners` and this grant, so remote machines can reach the RustDesk server's ports and nothing else:
 
