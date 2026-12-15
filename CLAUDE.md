@@ -37,6 +37,12 @@ The two `setup-*` scripts mirror each other step for step; change both together.
 
 Installs the official RustDesk from the latest GitHub release and points it at the helper's server; it has no cleanup. Windows sets the server with `rustdesk.exe --option <name> <value>`, which needs an installed RustDesk and admin. Mac edits the `[options]` table of `~/Library/Preferences/com.carriez.RustDesk/RustDesk2.toml` for both the user and root (`/var/root/…`), replacing `custom-rendezvous-server`, `relay-server`, `api-server` and `key` only inside `[options]`. macOS still needs the person to grant Screen Recording and Accessibility.
 
+## Outside the repo
+
+- **Tailscale policy** (tailnet of chuong777): `autogroup:member` and `autogroup:shared` may start connections to anything; `tag:remote-support` devices may start connections only to `tag:rustdesk-server` on TCP 21115–21117 and UDP 21116; `tag:rustdesk-server` starts none.
+- **RustDesk server**: `hbbs`/`hbbr` 1.1.16 from the official .deb packages on md-iot-proxy (GreenNode VM, `ssh md-iot-proxy`), tailnet IP 100.98.123.67, tagged `tag:rustdesk-server`. Both run with `-k _` through systemd drop-ins at `/etc/systemd/system/rustdesk-{hbbs,hbbr}.service.d/key.conf`; the key is `/var/lib/rustdesk-server/id_ed25519.pub`. Its RustDesk ports aren't public; clients reach it only over Tailscale. The VM also runs tinyproxy on 3128 for other uses, so leave its DNS and routing alone (Tailscale there runs with `--accept-dns=false`).
+- **Untested:** none of the four scripts has run end to end on a real remote machine, and the PowerShell scripts have never been syntax-checked (no `pwsh` on the helper's Mac). Say so when reporting changes. After testing `make-oneliners.sh`, delete the key it minted (`DELETE /api/v2/tailnet/-/keys/<id>`; the id is the key's third `-`-separated field).
+
 ## Naming
 
 The repo was renamed from `remote-ssh`. The old name stays in installed paths, the LaunchDaemon label, the scheduled-task name and `~/.config/remote-ssh`; renaming them would strand machines set up by earlier versions.
